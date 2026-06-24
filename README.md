@@ -14,7 +14,7 @@ A robust and scalable SaaS-based Inventory Management System designed for small 
 ## 🛠 Tech Stack
 
 *   **Backend:** Python, Django
-*   **Database:** SQLite (Easily migratable to PostgreSQL)
+*   **Database:** SQL (Easily migratable to MySql)
 *   **Frontend:** HTML5, CSS3, JavaScript, Bootstrap 5
 *   **Visualization:** Chart.js
 *   **Utilities:** Django Messages Framework, ReportLab (for PDF generation)
