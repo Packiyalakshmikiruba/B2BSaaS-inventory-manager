@@ -1,0 +1,163 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Inventory Engine - Smart Business Platform</title>
+    <!-- பூட்ஸ்டார்ப் சிஎஸ்எஸ் -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        .feature-card, .price-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .feature-card:hover, .price-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+        }
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- 🌐 நேவிகேஷன் பார் -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 py-3 shadow-sm sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold fs-4" href="#">🚀 SaaS Inventory</a>
+            
+            <div class="d-flex align-items-center">
+                <!-- 🌐 மொழி மாற்றி -->
+                <form action="{% url 'set_language' %}" method="post" class="me-3">
+                    {% csrf_token %}
+                    <select name="language" onchange="this.form.submit()" class="form-select form-select-sm bg-secondary text-white border-0 fw-bold">
+                        {% get_current_language as LANGUAGE_CODE %}
+                        <option value="en" {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>English</option>
+                        <option value="ta" {% if LANGUAGE_CODE == 'ta' %}selected{% endif %}>தமிழ்</option>
+                    </select>
+                </form>
+
+                <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm me-2">Log In</a>
+                <a href="{% url 'signup' %}" class="btn btn-success btn-sm fw-bold">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🚀 ஹீரோ செக்ஷன் -->
+    <header class="hero-section text-center">
+        <div class="container">
+            {% if LANGUAGE_CODE == 'ta' %}
+                <h1 class="display-4 fw-bold mb-3">உங்க பிசினஸ் ஸ்டாக்கை ஸ்மார்ட்டா மேனேஜ் பண்ணுங்க!</h1>
+                <p class="lead mb-4 text-white-50">ஒரே இடத்தில் உங்க கடையின் ஸ்டாக் விவரங்கள், பில்லிங் மற்றும் லைவ் விற்பனை வரைபடங்களை கண்காணிக்கலாம்.</p>
+                <a href="{% url 'signup' %}" class="btn btn-warning btn-lg px-4 fw-bold shadow">🏢 பிசினஸை பதிவு செய்ய</a>
+            {% else %}
+                <h1 class="display-4 fw-bold mb-3">Manage Your Business Stock Smartly!</h1>
+                <p class="lead mb-4 text-white-50">Track your shop's stock details, billing, and live sales graphs all in one secure place.</p>
+                <a href="{% url 'signup' %}" class="btn btn-warning btn-lg px-4 fw-bold shadow">🏢 Register Your Business</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- 💵 1. புதுசு: PRICING PLANS SECTION (கட்டண விபரங்கள்) -->
+    <section class="container my-5 py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">
+                {% if LANGUAGE_CODE == 'ta' %}💰 எங்களுடைய கட்டண திட்டங்கள்{% else %}💰 Simple & Transparent Pricing{% endif %}
+            </h2>
+            <p class="text-muted">{% if LANGUAGE_CODE == 'ta' %}உங்க பிசினஸ் அளவுக்கு ஏத்த பிளானை தேர்ந்தெடுங்க{% else %}Choose a plan that fits your business size{% endif %}</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <!-- Free Plan -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center price-card">
+                    <h4 class="fw-bold text-muted">{% if LANGUAGE_CODE == 'ta' %}அடிப்படைத் திட்டம்{% else %}Basic Free{% endif %}</h4>
+                    <h1 class="my-3 fw-bold">₹0 <span class="fs-6 text-muted">/ {% if LANGUAGE_CODE == 'ta' %}மாதம்{% else %}month{% endif %}</span></h1>
+                    <hr>
+                    <ul class="list-unstyled mb-4 text-start mx-auto" style="max-width: 200px;">
+                        <li>✓ 1 User Account</li>
+                        <li>✓ Max 50 Products</li>
+                        <li>✓ Basic Dashboard</li>
+                        <li class="text-muted text-decoration-line-through">✗ Live Analytics Graph</li>
+                    </ul>
+                    <a href="{% url 'signup' %}" class="btn btn-outline-dark w-100 mt-auto">{% if LANGUAGE_CODE == 'ta' %}இலவசமாகத் தொடங்குக{% else %}Start Free{% endif %}</a>
+                </div>
+            </div>
+
+            <!-- Pro Plan (Popular) -->
+            <div class="col-md-4">
+                <div class="card h-100 border-primary shadow p-4 text-center price-card position-relative bg-white">
+                    <span class="badge bg-primary popular-badge px-3 py-2 text-uppercase">Most Popular</span>
+                    <h4 class="fw-bold text-primary">{% if LANGUAGE_CODE == 'ta' %}வணிகத் திட்டம்{% else %}Growth Pro{% endif %}</h4>
+                    <h1 class="my-3 fw-bold text-primary">₹999 <span class="fs-6 text-muted">/ {% if LANGUAGE_CODE == 'ta' %}மாதம்{% else %}month{% endif %}</span></h1>
+                    <hr>
+                    <ul class="list-unstyled mb-4 text-start mx-auto" style="max-width: 200px;">
+                        <li>✓ Unlimited Users</li>
+                        <li>✓ Unlimited Products</li>
+                        <li>✓ <b>Live Line Graphs</b></li>
+                        <li>✓ Critical Stock Alerts</li>
+                        <li>✓ 24/7 Premium Support</li>
+                    </ul>
+                    <a href="{% url 'signup' %}" class="btn btn-primary w-100 mt-auto shadow-sm">{% if LANGUAGE_CODE == 'ta' %}ப்ரோ பிளான் பெறுக{% else %}Go Pro Now{% endif %}</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⭐ 2. புதுசு: TESTIMONIALS SECTION (வாடிக்கையாளர் கருத்துக்கள்) -->
+    <section class="bg-white py-5 my-5 shadow-sm">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">
+                    {% if LANGUAGE_CODE == 'ta' %}⭐ வாடிக்கையாளர்களின் உண்மையான கருத்துக்கள்{% else %}⭐ Trusted by Real Business Owners{% endif %}
+                </h2>
+            </div>
+            <div class="row g-4">
+                <!-- Testimonial 1 -->
+                <div class="col-md-6">
+                    <div class="p-4 rounded bg-light border-start border-primary border-4">
+                        <p class="fst-italic text-secondary">
+                            {% if LANGUAGE_CODE == 'ta' %}
+                                "நான் இந்த சாப்ட்வேர் பயன்படுத்திய பிறகு என் கடையோட ஸ்டாக் குறையும்போது தானா ரெட் அலர்ட் காட்டிடுது. இதனால பொருட்கள் தீர்ந்து பிசினஸ் நஷ்டமாவது தடுத்து நிறுத்தப்பட்டிருக்கு! மரண மாஸ் சாப்ட்வேர்!"
+                            {% else %}
+                                "Since switching to this SaaS engine, our low stock worries are gone. The automated alerts and visual graphs help me make instant reorder decisions. Absolutely brilliant!"
+                            {% endif %}
+                        </p>
+                        <h6 class="fw-bold mb-0 mt-3">Anwar Shah</h6>
+                        <small class="text-muted">Owner, Anwar Mobiles</small>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="col-md-6">
+                    <div class="p-4 rounded bg-light border-start border-success border-4">
+                        <p class="fst-italic text-secondary">
+                            {% if LANGUAGE_CODE == 'ta' %}
+                                "முன்னாடி கல்லாப்பெட்டி கணக்கை டைரியில எழுதி கஷ்டப்பட்டேன். இப்போ இந்த லைவ் லைன் கிராஃப் (Line Graph) மூலமா என் கடையோட தினசரி லாபத்தை ஒரே செகண்ட்ல பாத்துக்குறேன். சூப்பர் UX டிசைன்!"
+                            {% else %}
+                                "I love the Chart.js real-time analytics. Instead of staring at messy Excel sheets, I can see my business growth trends visually in one second. Highly recommended!"
+                            {% endif %}
+                        </p>
+                        <h6 class="fw-bold mb-0 mt-3">Babu Raj</h6>
+                        <small class="text-muted">CEO, Babu Electronics</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="bg-dark text-white-50 text-center py-4">
+        <p class="mb-0">&copy; 2026 B2B SaaS Inventory Engine. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
